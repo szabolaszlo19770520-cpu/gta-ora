@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA 6 - Vice City Clock Widget</title>
+    <!-- Tailwind CSS betöltése -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pricedown-szerű/Retro 80s és modern kijelző betűtípusok -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Orbitron:wght@600;800;900&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0b0214;
+            /* Finom háttér textúra/glow */
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 42, 133, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(0, 229, 255, 0.2) 0%, transparent 40%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Egyedi GTA VI / Vice City gradiens és neon effektek */
+        .gta-gradient-text {
+            background: linear-gradient(180deg, #fff6b7 0%, #f6416c 55%, #b829dd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 0px 15px rgba(246, 65, 108, 0.6));
+        }
+
+        .vice-card {
+            background: rgba(16, 6, 30, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 42, 133, 0.35);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(255, 42, 133, 0.25),
+                inset 0 0 20px rgba(0, 229, 255, 0.1);
+        }
+
+        /* Pálmafa és naplemente animáció */
+        .sun-glow {
+            background: linear-gradient(180deg, #ffea70 0%, #ff7a00 45%, #ff007f 100%);
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.6);
+        }
+
+        /* Scanline effekt a retro/HUD érzetért */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.18) 50%,
+                rgba(0,0,0,0.18)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .font-righteous {
+            font-family: 'Righteous', cursive;
+        }
+
+        /* Körözési csillagok pulzálása */
+        @keyframes starPulse {
+            0%, 100% { filter: drop-shadow(0 0 4px #00e5ff); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 12px #ff2a85); transform: scale(1.1); }
+        }
+        .wanted-star-active {
+            color: #ffffff;
+            animation: starPulse 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="p-4 select-none">
+
+    <!-- Fő Widget Konténer -->
+    <div id="widget" class="vice-card relative w-full max-w-md rounded-3xl overflow-hidden text-white transition-all duration-300 hover:scale-[1.01]">
+        
+        <!-- Finom scanline réteg -->
+        <div class="scanlines absolute inset-0 z-10 rounded-3xl"></div>
+
+        <!-- Felső Vice City Naplemente & Pálmafa vizuál -->
+        <div class="relative h-28 w-full overflow-hidden flex items-end justify-between px-6 pb-3 border-b border-pink-500/30 bg-gradient-to-b from-[#2b0b38] via-[#6e1554] to-[#1a0729]">
+            
+            <!-- Naplemente korong -->
+            <div class="sun-glow absolute left-1/2 -translate-x-1/2 -bottom-10 w-36 h-36 rounded-full opacity-90"></div>
+            
+            <!-- Retro horizont vonalak a napon -->
+            <div class="absolute left-1/2 -translate-x-1/2 bottom-0 w-40 h-14 flex flex-col justify-end gap-1.5 pb-1 opacity-80">
+                <div class="w-full h-1 bg-[#1a0729]"></div>
+                <div class="w-full h-1.5 bg-[#1a0729]"></div>
+                <div class="w-full h-2 bg-[#1a0729]"></div>
+                <div class="w-full h-2.5 bg-[#1a0729]"></div>
+            </div>
+
+            <!-- Bal oldali pálmafa SVG -->
+            <svg class="absolute -left-2 bottom-0 w-24 h-24 text-[#0c0217] z-0" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M22,100 C25,70 30,50 40,35 C30,38 20,45 10,55 C15,40 25,30 38,28 C25,22 15,20 5,25 C18,15 32,16 42,24 C35,12 28,5 18,2 C30,4 40,12 45,22 C50,10 60,5 72,8 C60,12 52,18 48,26 C60,22 72,22 82,30 C68,28 56,29 47,33 C55,40 62,50 65,62 C56,50 48,42 42,36 C34,52 30,72 28,100 Z"/>
+            </svg>
+
+            <!-- Bal felső HUD: Lokáció -->
+            <div class="relative z-20 flex flex-col">
+                <span class="text-[10px] font-bold tracking-[0.25em] text-cyan-300 uppercase drop-shadow">Leonida State</span>
+                <span class="font-righteous text-lg tracking-wider text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">VICE CITY</span>
+            </div>
+
+            <!-- Jobb felső HUD: Körözési szint (kattintható easter egg) -->
+            <div id="wanted-container" class="relative z-20 flex items-center gap-1 cursor-pointer group" title="Kattints a körözési szint módosításához!">
+                <!-- Csillagok JS-ből töltődnek be -->
+            </div>
+        </div>
+
+        <!-- Középső rész: Fő Óra Kijelző -->
+        <div class="relative z-20 px-6 py-7 flex flex-col items-center justify-center">
+            
+            <!-- Idő kijelzés (Óra : Perc) -->
+            <div class="flex items-baseline justify-center gap-1">
+                <span id="hours" class="font-orbitron font-black text-6xl sm:text-7xl tracking-tight gta-gradient-text leading-none">00</span>
+                <span id="colon" class="font-orbitron font-black text-5xl sm:text-6xl text-pink-400 animate-pulse leading-none -translate-y-1">:</span>
+                <span id="minutes" class="font-orbitron font-black text-6xl sm:text-7xl tracking-tight gta-gradient-text leading-none">00</span>
+                
+                <!-- Másodperc és AM/PM (ha 12 órás mód) -->
+                <div class="flex flex-col items-start ml-2">
+                    <span id="ampm" class="text-xs font-extrabold tracking-widest text-cyan-300 hidden">PM</span>
+                    <span id="seconds" class="font-orbitron font-bold text-xl sm:text-2xl text-cyan-300 drop-shadow-[0_0_8px_rgba(0,229,255,0.7)]">00</span>
+                </div>
+            </div>
+
+            <!-- Dátum és Nap -->
+            <div class="mt-4 flex items-center gap-3 px-4 py-1.5 rounded-full bg-black/40 border border-cyan-400/30">
+                <span id="weekday" class="text-xs font-extrabold uppercase tracking-[0.2em] text-pink-400">Hétfő</span>
+                <span class="w-1 h-1 rounded-full bg-cyan-400"></span>
+                <span id="date" class="text-xs font-semibold tracking-widest text-cyan-100">2026. 12. 26.</span>
+            </div>
+        </div>
+
+        <!-- Alsó HUD sáv: GTA VI stílusú vezérlők & státusz -->
+        <div class="relative z-20 px-5 py-3.5 bg-black/45 border-t border-white/10 flex items-center justify-between text-xs">
+            
+            <!-- Pénz / Rádió stílusú hangulat -->
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+                <span id="radio-station" class="font-bold tracking-wider text-gray-200 uppercase text-[11px]">Flash FM</span>
+            </div>
+
+            <!-- Formátum váltó gomb (24h / 12h) -->
+            <button id="toggle-format" class="px-3 py-1 rounded-lg bg-gradient-to-r from-pink-600/80 to-purple-600/80 hover:from-pink-500 hover:to-purple-500 border border-pink-400/40 font-bold tracking-wider text-[10px] uppercase transition-all active:scale-95 shadow-lg">
+                24H
+            </button>
+        </div>
+
+        <!-- Vékony neon alsó csík -->
+        <div class="h-1 w-full bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-400"></div>
+    </div>
+
+    <script>
+        // Állapotváltozók
+        let is24Hour = true;
+        let wantedLevel = 2; // Kezdeti körözési szint (1-6 csillag)
+
+        // DOM elemek
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const ampmEl = document.getElementById('ampm');
+        const weekdayEl = document.getElementById('weekday');
+        const dateEl = document.getElementById('date');
+        const toggleFormatBtn = document.getElementById('toggle-format');
+        const wantedContainer = document.getElementById('wanted-container');
+        const radioStationEl = document.getElementById('radio-station');
+
+        // Magyar napnevek
+        const hungarianDays = ['Vasárnap', 'Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat'];
+        
+        // Vice City rádióállomások (váltakoznak kattintásra)
+        const stations = ['Flash FM', 'Wave 103', 'Emotion 98.3', 'V-Rock', 'Fever 105'];
+        let currentStationIdx = 0;
+
+        /**
+         * Frissíti a pontos időt és dátumot a kijelzőn.
+         */
+        function updateClock() {
+            const now = new Date();
+            let h = now.getHours();
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+
+            if (is24Hour) {
+                hoursEl.textContent = String(h).padStart(2, '0');
+                ampmEl.classList.add('hidden');
+            } else {
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12;
+                hoursEl.textContent = String(h).padStart(2, '0');
+                ampmEl.textContent = ampm;
+                ampmEl.classList.remove('hidden');
+            }
+
+            minutesEl.textContent = m;
+            secondsEl.textContent = s;
+
+            // Dátum frissítése
+            weekdayEl.textContent = hungarianDays[now.getDay()];
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            dateEl.textContent = `${year}. ${month}. ${day}.`;
+        }
+
+        /**
+         * Kirajzolja a GTA stílusú körözési csillagokat.
+         */
+        function renderWantedStars() {
+            wantedContainer.innerHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                const star = document.createElement('span');
+                star.innerHTML = '★';
+                star.className = `text-base sm:text-lg transition-all duration-200 ${
+                    i <= wantedLevel 
+                        ? 'wanted-star-active' 
+                        : 'text-white/25'
+                }`;
+                wantedContainer.appendChild(star);
+            }
+        }
+
+        // Eseménykezelők
+        toggleFormatBtn.addEventListener('click', () => {
+            is24Hour = !is24Hour;
+            toggleFormatBtn.textContent = is24Hour ? '24H' : '12H';
+            updateClock();
+        });
+
+        wantedContainer.addEventListener('click', () => {
+            wantedLevel = (wantedLevel + 1) % 6; // 0-tól 5-ig váltogatja
+            renderWantedStars();
+        });
+
+        radioStationEl.parentElement.addEventListener('click', () => {
+            currentStationIdx = (currentStationIdx + 1) % stations.length;
+            radioStationEl.textContent = stations[currentStationIdx];
+        });
+        radioStationEl.parentElement.classList.add('cursor-pointer');
+
+        // Indítás
+        window.onload = () => {
+            updateClock();
+            renderWantedStars();
+            setInterval(updateClock, 1000);
+        };
+    </script>
+</body>
+</html>
